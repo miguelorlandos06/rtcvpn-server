@@ -478,11 +478,12 @@ func (x *XmppClient) readLoop() {
 	}
 }
 
-// heartbeatLoop — envía un espacio en blanco cada 45 s para que toDus/NAT
-// no recorte la sesión (mismo mecanismo que la APK).
+// heartbeatLoop — envía un espacio en blanco cada 25 s para que toDus/NAT
+// no recorte la sesión (mismo mecanismo que la APK oficial, que late cada
+// 30 s; con 45 s se observaron cortes a los ~35 s de silencio).
 func (x *XmppClient) heartbeatLoop() {
 	for {
-		time.Sleep(45 * time.Second)
+		time.Sleep(25 * time.Second)
 		select {
 		case <-x.done:
 			return

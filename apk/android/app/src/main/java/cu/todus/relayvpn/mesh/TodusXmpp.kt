@@ -267,8 +267,9 @@ class TodusXmpp private constructor(
     // ---------------------------------------------------------------- heartbeat
 
     private fun heartbeatLoop() {
+        // 25 s: el cliente oficial late cada 30 s; con más silencio toDus corta.
         while (!closed.get()) {
-            Thread.sleep(45000)
+            Thread.sleep(25000)
             if (closed.get()) return
             try {
                 writeRaw(" ")
