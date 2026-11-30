@@ -4,6 +4,7 @@ package main
 
 import (
 	"log/slog"
+	todus "rtcvpn-server-go/internal/todus"
 	"sync"
 	"time"
 )
@@ -22,9 +23,9 @@ type PhoneSlot struct {
 	mu        sync.RWMutex
 	jwt       string
 	jwtExp    int64
-	xmpp      *XmppClient
+	xmpp      *todus.XmppClient
 	state     PhoneState
-	turnCreds *TurnCreds
+	turnCreds *todus.TurnCreds
 	apkPhone  string // cuando está busy/connecting, el APK user asignado
 	since     time.Time
 }
@@ -73,16 +74,16 @@ func (p *PhonePool) InitAll() {
 func (p *PhonePool) InitPhone(s *PhoneSlot) error {
 	slog.Info("inicializando teléfono", "phone", s.Phone)
 	// 1. Login
-	jwt, err := loginWithPhoneOnly(s.Phone)
+	jwt, err := todus.LoginWithPhoneOnly(s.Phone)
 	if err != nil {
 		s.mu.Lock()
 		s.state = StateError
 		s.mu.Unlock()
 		return err
 	}
-	exp := jwtExp(jwt)
+	exp := todus.JwtExp(jwt)
 	// 2. XMPP connect
-	xmpp, err := ConnectXmpp(s.Phone, jwt)
+	xmpp, err := todus.ConnectXmpp(s.Phone, jwt)
 	if err != nil {
 		s.mu.Lock()
 		s.state = StateError
@@ -113,7 +114,7 @@ func (p *PhonePool) InitPhone(s *PhoneSlot) error {
 // Si todos ocupados, encola al APK y devuelve "".
 // Si el APK ya tenía un slot asignado (rellamada tras CHANNEL_FREE, reintento
 // o reconexión), devuelve el MISMO slot para no desperdiciar canales.
-func (p *PhonePool) Acquire(apkPhone string) (string, *TurnCreds) {
+func (p *PhonePool) Acquire(apkPhone string) (string, *todus.TurnCreds) {
 	// Slot ya asignado a este APK (Connecting o Busy): reutilizar.
 	for _, s := range p.slots {
 		s.mu.RLock()
@@ -203,8 +204,20 @@ func (p *PhonePool) find(phone string) *PhoneSlot {
 	return nil
 }
 
+// TurnOf devuelve las TURN creds vigentes de un teléfono (para salas grupales,
+// que no consumen el slot de forma exclusiva).
+func (p *PhonePool) TurnOf(phone string) *todus.TurnCreds {
+	s := p.find(phone)
+	if s == nil {
+		return nil
+	}
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	return s.turnCreds
+}
+
 // GetXmpp devuelve la sesión XMPP de un teléfono.
-func (p *PhonePool) GetXmpp(phone string) *XmppClient {
+func (p *PhonePool) GetXmpp(phone string) *todus.XmppClient {
 	s := p.find(phone)
 	if s == nil {
 		return nil
@@ -270,12 +283,12 @@ func (p *PhonePool) slotState(phone string) PhoneState {
 // XMPP muere (kick, corte de red, cierre del servidor).
 func (p *PhonePool) ReconnectSession(s *PhoneSlot) error {
 	slog.Info("reconectando sesión XMPP", "phone", s.Phone)
-	jwt, err := loginWithPhoneOnly(s.Phone)
+	jwt, err := todus.LoginWithPhoneOnly(s.Phone)
 	if err != nil {
 		return err
 	}
-	exp := jwtExp(jwt)
-	xmpp, err := ConnectXmpp(s.Phone, jwt)
+	exp := todus.JwtExp(jwt)
+	xmpp, err := todus.ConnectXmpp(s.Phone, jwt)
 	if err != nil {
 		return err
 	}
@@ -309,13 +322,13 @@ func (p *PhonePool) MaybeRevalidate(s *PhoneSlot) bool {
 		return false
 	}
 	slog.Info("revalidando JWT", "phone", s.Phone)
-	jwt, err := loginWithPhoneOnly(s.Phone)
+	jwt, err := todus.LoginWithPhoneOnly(s.Phone)
 	if err != nil {
 		slog.Error("revalidación login falló", "phone", s.Phone, "err", err)
 		return false
 	}
-	newExp := jwtExp(jwt)
-	xmpp, err := ConnectXmpp(s.Phone, jwt)
+	newExp := todus.JwtExp(jwt)
+	xmpp, err := todus.ConnectXmpp(s.Phone, jwt)
 	if err != nil {
 		slog.Error("revalidación XMPP falló", "phone", s.Phone, "err", err)
 		return false

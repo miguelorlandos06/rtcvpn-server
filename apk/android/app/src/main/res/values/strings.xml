@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToDus VPN</string>
+    <string name="app_title">ToDus VPN</string>
+    <string name="app_subtitle">VPN de malla sobre llamadas grupales</string>
+
+    <!-- Estados -->
+    <string name="state_stopped">Detenida</string>
+    <string name="state_connecting">Conectando…</string>
+    <string name="state_running">VPN de malla activa</string>
+    <string name="state_error">Error</string>
+    <string name="state_active">Activa</string>
+
+    <!-- Principal -->
+    <string name="status_sub">Central %1$s · Sala %2$s · Túnel: %3$s</string>
+    <string name="status_sub_idle">Central %1$s · Sala %2$s</string>
+    <string name="tunnel_open">abierto</string>
+    <string name="tunnel_closed">cerrado</string>
+    <string name="mesh_error">Error: %1$s</string>
+    <string name="not_configured">⚠ Configura tu número de teléfono en Ajustes para empezar</string>
+    <string name="stat_down">Bajada</string>
+    <string name="stat_up">Subida</string>
+    <string name="stat_peers">Pares</string>
+    <string name="stat_uptime">Tiempo</string>
+    <string name="peers_title">Pares de la malla</string>
+    <string name="peer_connected">conectado</string>
+    <string name="peer_connecting">conectando…</string>
+    <string name="btn_connect">CONECTAR</string>
+    <string name="btn_disconnect">DESCONECTAR</string>
+    <string name="btn_settings">Ajustes</string>
+    <string name="btn_log">Registro</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">Ajustes</string>
+    <string name="sec_account">Tu cuenta toDus</string>
+    <string name="sec_phone">Número de teléfono</string>
+    <string name="sec_phone_hint">Ej. 5351430352</string>
+    <string name="sec_password">Contraseña</string>
+    <string name="sec_password_hint">La de tu cuenta toDus (opcional)</string>
+    <string name="sec_password_help">El token se obtiene con tu número y esta contraseña. Si tu cuenta no valida contraseña, la app entra con el método alternativo automáticamente.</string>
+    <string name="sec_server">Servidor</string>
+    <string name="sec_central">Número central</string>
+    <string name="sec_central_hint">5351430352</string>
+    <string name="sec_central_help">El servidor que creó la sala de llamada grupal. Mantén pulsado para editarlo.</string>
+    <string name="sec_room">Sala</string>
+    <string name="sec_room_hint">vpn</string>
+    <string name="sec_advanced">Avanzado</string>
+    <string name="sec_socks_port">Puerto SOCKS local</string>
+    <string name="sec_dns">DNS remotas</string>
+    <string name="sec_dns_hint">8.8.8.8, 1.1.1.1</string>
+    <string name="sec_ipv6">Capturar IPv6 (::/0)</string>
+    <string name="sec_apps">Apps que atraviesan la VPN</string>
+    <string name="sec_apps_hint">Vacío = todo el dispositivo&#10;Un paquete por línea, ej.:&#10;com.android.chrome&#10;org.telegram.messenger</string>
+    <string name="btn_save">GUARDAR</string>
+    <string name="saved">Guardado</string>
+    <string name="need_restart">Reinicia la VPN para aplicar los cambios</string>
+    <string name="central_unlocked">Número central editable</string>
+    <string name="err_phone">Pon tu número de teléfono toDus</string>
+    <string name="err_central">Número central inválido</string>
+
+    <!-- Registro -->
+    <string name="log_title">Registro</string>
+    <string name="log_empty">Sin eventos todavía. Conecta la VPN para ver la actividad.</string>
+    <string name="btn_clear">Limpiar</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta: fondo azul-noche profundo + acento cian -->
+    <color name="background">#0F1722</color>
+    <color name="surface">#1A2534</color>
+    <color name="surfaceVariant">#223144</color>
+    <color name="stroke">#2E4055</color>
+    <color name="textPrimary">#EAF1F8</color>
+    <color name="textSecondary">#93A5B8</color>
+    <color name="accent">#28C6A0</color>
+    <color name="accentDark">#1B8F72</color>
+    <color name="statusActive">#28C6A0</color>
+    <color name="statusConnecting">#F5B54A</color>
+    <color name="statusError">#E85C6A</color>
+    <color name="statusStopped">#5B6B7E</color>
+    <color name="btnDanger">#B3414E</color>
+    <color name="btnMuted">#3A4A5E</color>
+</resources>

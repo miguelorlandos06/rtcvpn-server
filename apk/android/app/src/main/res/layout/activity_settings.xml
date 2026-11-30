@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- ── Tu cuenta ─────────────────────────────────────────── -->
+        <TextView style="@style/SectionTitle" android:text="@string/sec_account" />
+
+        <TextView style="@style/FieldLabel" android:text="@string/sec_phone" />
+        <EditText
+            android:id="@+id/editPhone"
+            style="@style/FieldInput"
+            android:hint="@string/sec_phone_hint"
+            android:inputType="phone"
+            android:maxLength="15" />
+
+        <TextView style="@style/FieldLabel" android:text="@string/sec_password" />
+        <EditText
+            android:id="@+id/editPassword"
+            style="@style/FieldInput"
+            android:hint="@string/sec_password_hint"
+            android:inputType="textPassword" />
+        <TextView style="@style/HelpText" android:text="@string/sec_password_help" />
+
+        <!-- ── Servidor ───────────────────────────────────────────── -->
+        <TextView style="@style/SectionTitle" android:text="@string/sec_server" />
+
+        <TextView style="@style/FieldLabel" android:text="@string/sec_central" />
+        <EditText
+            android:id="@+id/editCentral"
+            style="@style/FieldInput"
+            android:hint="@string/sec_central_hint"
+            android:inputType="phone"
+            android:maxLength="15" />
+        <TextView style="@style/HelpText" android:text="@string/sec_central_help" />
+
+        <TextView style="@style/FieldLabel" android:text="@string/sec_room" />
+        <EditText
+            android:id="@+id/editRoom"
+            style="@style/FieldInput"
+            android:hint="@string/sec_room_hint"
+            android:inputType="text" />
+
+        <!-- ── Avanzado ───────────────────────────────────────────── -->
+        <TextView style="@style/SectionTitle" android:text="@string/sec_advanced" />
+
+        <TextView style="@style/FieldLabel" android:text="@string/sec_socks_port" />
+        <EditText
+            android:id="@+id/editSocksPort"
+            style="@style/FieldInput"
+            android:inputType="number" />
+
+        <TextView style="@style/FieldLabel" android:text="@string/sec_dns" />
+        <EditText
+            android:id="@+id/editDns"
+            style="@style/FieldInput"
+            android:hint="@string/sec_dns_hint"
+            android:inputType="text" />
+
+        <Switch
+            android:id="@+id/switchIpv6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:text="@string/sec_ipv6"
+            android:textColor="@color/textPrimary" />
+
+        <TextView style="@style/FieldLabel" android:text="@string/sec_apps" />
+        <EditText
+            android:id="@+id/editApps"
+            style="@style/FieldInput"
+            android:gravity="top"
+            android:hint="@string/sec_apps_hint"
+            android:inputType="textMultiLine"
+            android:minLines="3" />
+
+        <!-- Guardar -->
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="24dp"
+            android:background="@color/accent"
+            android:stateListAnimator="@null"
+            android:text="@string/btn_save"
+            android:textColor="#06231B"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>

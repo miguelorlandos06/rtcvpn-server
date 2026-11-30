@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema de lanzamiento (mientras arranca el proceso). -->
+    <style name="LaunchTheme" parent="Theme.TodusVpn">
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+
+    <!-- Tema normal de la activity principal. -->
+    <style name="NormalTheme" parent="Theme.TodusVpn" />
+</resources>
